@@ -838,10 +838,12 @@
           case 'ArrowDown':
             this.downSwipe();
             break;
-          case '*', 's':
+          case '*':
+          case 's':
             this.starToggle();
             break;
-          case 'Delete', 'b':
+          case 'Delete':
+          case 'b':
             this.banToggle();
             break;
           case 'Enter':
