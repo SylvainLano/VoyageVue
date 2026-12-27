@@ -4,9 +4,10 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import ghPagesFiles from './build/gh-pages-files.js'
 
-export default defineConfig(({ command }) => ({
-  // Same as the former vue.config.js: served from /VoyageVue/ on GitHub Pages, from / in development
-  base: command === 'build' ? '/VoyageVue/' : '/',
+export default defineConfig(({ command, isPreview }) => ({
+  // Same as the former vue.config.js: served from /VoyageVue/ on GitHub Pages, from / in development.
+  // `vite preview` also runs with command 'serve', so isPreview keeps it on /VoyageVue/ like the build it serves.
+  base: command === 'build' || isPreview ? '/VoyageVue/' : '/',
   plugins: [
     vue(),
     tailwindcss(),
